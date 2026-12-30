@@ -7,6 +7,7 @@ import { ArrowLeft, BookOpen, Users, GraduationCap, Flame, CalendarDays, History
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { nomeDaClasse } from "@/lib/classes";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import toast from "react-hot-toast";
@@ -57,7 +58,7 @@ export default function Dashboard() {
     if (!storedId) { window.location.href = "/"; return; }
     
     setClasseId(storedId);
-    setClasseNome(storedId === 'jovens' ? 'Classe de Jovens' : 'Classe de Juvenis');
+    setClasseNome(nomeDaClasse(storedId));
 
     async function fetchData() {
       try {

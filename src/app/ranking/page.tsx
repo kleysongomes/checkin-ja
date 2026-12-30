@@ -8,6 +8,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { nomeDaClasse } from "@/lib/classes";
 import { PREMIACAO_ATIVA } from "@/lib/premiacao";
 
 // CONFIGURAÇÃO: BLACKLIST PROFESSORES
@@ -47,7 +48,7 @@ export default function RankingPage() {
       window.location.href = "/";
       return;
     }
-    setClasseNome(classeId === 'jovens' ? 'Classe de Jovens' : 'Classe de Juvenis');
+    setClasseNome(nomeDaClasse(classeId));
 
     async function fetchRanking() {
       try {
