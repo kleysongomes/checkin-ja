@@ -10,12 +10,12 @@ import { cn } from "@/lib/utils";
 import { nomeDaClasse } from "@/lib/classes";
 import Image from "next/image";
 
-const PROFESSORES_IDS = [
-  "M4ialQNzQrB72gNJCYfF",
-  "9JIoC3V8UD49mhw0ZOII",
-  "FtXEvoTMnhCaUs02WwKc",
-  "YspNbmYvpK3ylOC7MnJn",
-];
+// const PROFESSORES_IDS = [
+//   "M4ialQNzQrB72gNJCYfF",
+//   "9JIoC3V8UD49mhw0ZOII",
+//   "FtXEvoTMnhCaUs02WwKc",
+//   "YspNbmYvpK3ylOC7MnJn",
+// ];
 
 // A competição encerrou em junho: o ranking é um recorte de 01/01 a 30/06.
 const ANO_COMPETICAO = 2026;
@@ -93,7 +93,8 @@ export default function RankingSemestralPage() {
 
         const alunos = alunosSnap.docs
           .map(d => ({ id: d.id, ...d.data(), classe: d.data().classe || "jovens" } as Aluno))
-          .filter(a => a.classe === classeId && !PROFESSORES_IDS.includes(a.id));
+          .filter(a => a.classe === classeId);
+          // .filter(a => !PROFESSORES_IDS.includes(a.id));
 
         const lista: Candidato[] = alunos.map(aluno => {
           const s = statsMap.get(aluno.id) ?? { licao: 0, pg: 0, estudo: 0, missao: 0, presencas: 0 };

@@ -10,20 +10,21 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { nomeDaClasse } from "@/lib/classes";
 import { PREMIACAO_ATIVA } from "@/lib/premiacao";
+import { TELA_PROFESSORES_ATIVA } from "@/lib/professores";
 
 // CONFIGURAÇÃO: BLACKLIST PROFESSORES
-const PROFESSORES_IDS = [
-  "M4ialQNzQrB72gNJCYfF",//Kleyson
-  // "40Al8hIstVIOsykySkFh",//Makel
-  // "806Kb6ZfsBFIsUY8GdYd",//Jarlean
-  "9JIoC3V8UD49mhw0ZOII",//Nanda
-  "FtXEvoTMnhCaUs02WwKc",//Degley
-  // "G4b2wQKTHnzND4aBtyWg",//Pietra
-  "YspNbmYvpK3ylOC7MnJn",//Navit
-  // "mUivx4Ms9w6p3mPOmbNx",//Ingryd
-  // "Wwn7VuWSh2OnlnUKWPtO",//Erica juvenis, validar se deixa na regra
-  // "jD1dMnQ7ZQOf6ztS7Xvv",//João juvenis, validar se deixa na regra
-];
+// const PROFESSORES_IDS = [
+//   "M4ialQNzQrB72gNJCYfF",//Kleyson
+//   // "40Al8hIstVIOsykySkFh",//Makel
+//   // "806Kb6ZfsBFIsUY8GdYd",//Jarlean
+//   "9JIoC3V8UD49mhw0ZOII",//Nanda
+//   "FtXEvoTMnhCaUs02WwKc",//Degley
+//   // "G4b2wQKTHnzND4aBtyWg",//Pietra
+//   "YspNbmYvpK3ylOC7MnJn",//Navit
+//   // "mUivx4Ms9w6p3mPOmbNx",//Ingryd
+//   // "Wwn7VuWSh2OnlnUKWPtO",//Erica juvenis, validar se deixa na regra
+//   // "jD1dMnQ7ZQOf6ztS7Xvv",//João juvenis, validar se deixa na regra
+// ];
 
 interface Aluno {
   id: string;
@@ -66,10 +67,10 @@ export default function RankingPage() {
           };
         }) as Aluno[];
 
-        // 3. Aplica os Filtros (Classe + Blacklist)
+        // 3. Aplica o Filtro de Classe
         const alunosValidos = todosAlunos
-          .filter(a => a.classe === classeId)
-          .filter(a => !PROFESSORES_IDS.includes(a.id));
+          .filter(a => a.classe === classeId);
+          // .filter(a => !PROFESSORES_IDS.includes(a.id));
 
         // 4. Ordenação (Pontos > Tempo)
         const sorted = alunosValidos.sort((a, b) => {
@@ -109,9 +110,11 @@ export default function RankingPage() {
             <Users size={10} /> {classeNome}
           </p>
         </div>
-        <Link href="/professores" className="p-3 bg-slate-100 rounded-2xl hover:bg-indigo-50 text-slate-600 shadow-sm border border-slate-200">
-          <GraduationCap size={22} />
-        </Link>
+        {TELA_PROFESSORES_ATIVA && (
+          <Link href="/professores" className="p-3 bg-slate-100 rounded-2xl hover:bg-indigo-50 text-slate-600 shadow-sm border border-slate-200">
+            <GraduationCap size={22} />
+          </Link>
+        )}
       </header>
 
       <div className="flex-1 px-6 pt-6 pb-12">
