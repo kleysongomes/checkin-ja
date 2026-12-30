@@ -6,11 +6,12 @@ import {
   collection, addDoc, getDocs, query, updateDoc, doc, 
   increment, serverTimestamp, arrayUnion, Timestamp 
 } from "firebase/firestore";
-import { Search, Trophy, Check, Plus, X, Loader2, CalendarClock, LayoutDashboard, ChevronRight, Beaker, Users, UserCheck, ArrowLeft, Info, Gift } from "lucide-react";
+import { Search, Trophy, Check, Plus, X, Loader2, CalendarClock, LayoutDashboard, ChevronRight, Beaker, ArrowLeft, Info, Gift } from "lucide-react";
 import toast from "react-hot-toast";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { CLASSES_DISPONIVEIS } from "@/lib/classes";
 import { PREMIACAO_ATIVA } from "@/lib/premiacao";
 
 // CONFIGURAÇÃO DO EVENTO (PROPAGANDA & REGRAS)
@@ -51,12 +52,6 @@ const EVENTO_SECOES = [
       "• Caso o candidato tenha feito a inscrição do evento antes da premiação, será feito pagamento via PIX do valor referente."
     ]
   }
-];
-
-// CONFIGURAÇÃO DE CLASSES
-const CLASSES_DISPONIVEIS = [
-  { id: "jovens", nome: "Classe de Jovens", icon: Users, color: "bg-indigo-600", light: "bg-indigo-50", text: "text-indigo-600" },
-  { id: "juvenis", nome: "Classe de Juvenis", icon: UserCheck, color: "bg-emerald-600", light: "bg-emerald-50", text: "text-emerald-600" }
 ];
 
 const MODO_TESTE = false; 
@@ -123,7 +118,7 @@ function ClassSelectionScreen({ onSelect }: { onSelect: (id: string) => void }) 
               onClick={() => onSelect(classe.id)}
               className="bg-white p-6 rounded-[2rem] shadow-xl shadow-slate-200/50 border border-slate-100 flex items-center gap-5 group transition-all hover:border-indigo-200"
             >
-              <div className={cn("w-16 h-16 rounded-2xl flex items-center justify-center shadow-sm transition-colors", classe.light, classe.text)}>
+              <div className={cn("w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center shadow-sm transition-colors", classe.light, classe.text)}>
                 <classe.icon size={32} strokeWidth={2.5} />
               </div>
               <div className="text-left">

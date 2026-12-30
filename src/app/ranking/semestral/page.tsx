@@ -7,6 +7,7 @@ import { ArrowLeft, X, CheckCircle2, XCircle, Users, BookOpen, Compass, Calendar
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { nomeDaClasse } from "@/lib/classes";
 import Image from "next/image";
 
 const PROFESSORES_IDS = [
@@ -63,7 +64,7 @@ export default function RankingSemestralPage() {
     setMounted(true);
     const classeId = localStorage.getItem("checkin_classe_pref");
     if (!classeId) { window.location.href = "/"; return; }
-    setClasseNome(classeId === "jovens" ? "Classe de Jovens" : "Classe de Juvenis");
+    setClasseNome(nomeDaClasse(classeId));
 
     async function fetchDados() {
       try {
