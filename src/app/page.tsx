@@ -11,6 +11,7 @@ import toast from "react-hot-toast";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { PREMIACAO_ATIVA } from "@/lib/premiacao";
 
 // CONFIGURAÇÃO DO EVENTO (PROPAGANDA & REGRAS)
 const URL_IMAGEM_EVENTO = "/evento.jpg"; 
@@ -287,7 +288,7 @@ function HomePage({ classeAtual, onVoltar }: { classeAtual: typeof CLASSES_DISPO
         toast.success(`Bem-vindo(a) à ${classeAtual.nome}!`, { id: toastId });
       }
 
-      setTimeout(() => setIsAdModalOpen(true), 300);
+      if (PREMIACAO_ATIVA) setTimeout(() => setIsAdModalOpen(true), 300);
 
     } catch (e) {
       toast.error("Erro ao salvar", { id: toastId });

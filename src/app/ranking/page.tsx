@@ -8,6 +8,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { PREMIACAO_ATIVA } from "@/lib/premiacao";
 
 // CONFIGURAÇÃO: BLACKLIST PROFESSORES
 const PROFESSORES_IDS = [
@@ -114,28 +115,30 @@ export default function RankingPage() {
 
       <div className="flex-1 px-6 pt-6 pb-12">
         {/* BOTÃO PRÊMIO SEMESTRAL */}
-        <Link href="/ranking/semestral" className="block mb-6">
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="relative w-full rounded-3xl overflow-hidden shadow-md active:scale-[0.98] transition-transform"
-          >
-            <Image
-              src="/Capa.avif"
-              alt="Prêmio Semestral Together"
-              width={480}
-              height={120}
-              className="w-full object-cover object-top max-h-28"
-              priority
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent flex items-center px-5">
-              <div>
-                <p className="text-white font-black text-base leading-tight">Prêmio Semestral</p>
-                <p className="text-white/70 text-xs">Encerrado · jan a jun · Ver ranking Together →</p>
+        {PREMIACAO_ATIVA && (
+          <Link href="/ranking/semestral" className="block mb-6">
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="relative w-full rounded-3xl overflow-hidden shadow-md active:scale-[0.98] transition-transform"
+            >
+              <Image
+                src="/Capa.avif"
+                alt="Prêmio Semestral Together"
+                width={480}
+                height={120}
+                className="w-full object-cover object-top max-h-28"
+                priority
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent flex items-center px-5">
+                <div>
+                  <p className="text-white font-black text-base leading-tight">Prêmio Semestral</p>
+                  <p className="text-white/70 text-xs">Encerrado · jan a jun · Ver ranking Together →</p>
+                </div>
               </div>
-            </div>
-          </motion.div>
-        </Link>
+            </motion.div>
+          </Link>
+        )}
 
         {loading ? (
           <div className="flex flex-col items-center justify-center py-20 gap-4">
